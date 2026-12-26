@@ -88,9 +88,42 @@
   });
   var form = document.getElementById('inquiry-form');
   var status = document.getElementById('form-status');
+  // Use English inline messages regardless of the browser language.
+  form.noValidate = true;
+  var fields = ['name', 'email', 'challenge'].map(function (id) {
+    return document.getElementById(id);
+  });
+  function validateField(field) {
+    var value = field.value.trim();
+    var message = '';
+    if (!value) {
+      message = field.id === 'name' ? 'Please enter your name.' :
+        field.id === 'email' ? 'Please enter your work email.' :
+        'Please describe what you would like to explore.';
+    } else if (field.id === 'email' && field.validity.typeMismatch) {
+      message = 'Please enter a valid email address.';
+    } else if (field.id === 'challenge' && value.length < 15) {
+      message = 'Please add at least 15 characters.';
+    }
+    var error = document.getElementById(field.id + '-error');
+    error.textContent = message;
+    error.hidden = !message;
+    if (message) field.setAttribute('aria-invalid', 'true');
+    else field.removeAttribute('aria-invalid');
+    return !message;
+  }
+  fields.forEach(function (field) {
+    field.addEventListener('input', function () {
+      if (field.hasAttribute('aria-invalid')) validateField(field);
+    });
+  });
   form.addEventListener('submit', function (event) {
     event.preventDefault();
-    if (!form.reportValidity()) return;
+    var firstInvalid = null;
+    fields.forEach(function (field) {
+      if (!validateField(field) && !firstInvalid) firstInvalid = field;
+    });
+    if (firstInvalid) { firstInvalid.focus(); return; }
     var name = document.getElementById('name').value.trim();
     var email = document.getElementById('email').value.trim();
     var company = document.getElementById('company').value.trim();
