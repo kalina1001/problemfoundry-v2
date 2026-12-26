@@ -433,3 +433,8 @@ html.is-section-scrolling { scroll-behavior:auto; }
 @media (prefers-reduced-motion:reduce) {
   html { scroll-behavior:auto; scroll-snap-type:none; }
 }
+
+/* Accessible inline form validation */
+.contact-form .field-error { color:#ffd2c5; font-size:14px; line-height:1.4; margin:0 0 3px; }
+.contact-form [aria-invalid="true"] { border-color:#ef9c87; }
+.contact-form .field-error[hidden] { display:none; }
