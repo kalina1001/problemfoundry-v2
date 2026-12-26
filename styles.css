@@ -32,18 +32,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible 
 .menu-toggle { display:none; }
 .chapter { position:relative; isolation:isolate; display:flex; align-items:center; min-height:100svh; padding:clamp(52px,7vh,90px) 0; overflow:hidden; background:var(--dark); }
 .hero { min-height:calc(100svh - 80px); background:var(--dark-deep); }
-.chapter::before {
-  content:""; position:absolute; z-index:-1; pointer-events:none; inset:0;
-  background-image:url("contours.svg?v=pf-art-1"); background-repeat:no-repeat;
-  background-position:calc(100% + 250px) center; background-size:950px auto;
-  opacity:.24;
-}
-.art-contour::before { background-position:calc(0% - 300px) center; opacity:.17; transform:scaleX(-1); }
-.art-network::before { background-position:calc(100% + 330px) center; opacity:.20; transform:rotate(180deg); }
-.art-flow::before { background-position:calc(0% - 250px) center; opacity:.19; transform:scaleX(-1); }
 .light { color:var(--ink); background:var(--paper); color-scheme:light; }
 .chapter-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; gap:clamp(42px,7vw,100px); }
-.chapter-copy { min-width:0; }
+.chapter-copy { min-width:0; position:relative; padding-bottom:clamp(145px,19vw,210px); }
+.technical-art { position:absolute; right:0; bottom:0; width:min(360px,92%); height:auto; color:#cfb58b; opacity:.48; pointer-events:none; }
+.light .technical-art { color:#806746; opacity:.48; }
+.chapter:nth-of-type(even) .chapter-copy { grid-column:2; grid-row:1; }
+.chapter:nth-of-type(even) .chapter-layout > :not(.chapter-copy) { grid-column:1; grid-row:1; }
 .eyebrow,.panel-label,.card-label { color:var(--gold); font-size:14px; font-weight:600; letter-spacing:.045em; line-height:1.4; }
 .light .eyebrow,.light .card-label { color:#745e40; }
 h1,h2,h3,p { margin:0; }
@@ -88,7 +83,9 @@ h1 em,.chapter-copy h2 em { font-style:normal; color:var(--gold); }
   .chapter { min-height:0; padding:64px 0; }
   .chapter-layout { grid-template-columns:1fr; gap:28px; max-width:760px; }
   h1,.chapter-copy h2 { font-size:clamp(44px,7vw,66px); }
-  .chapter::before { opacity:.15; background-size:760px auto; }
+  .chapter:nth-of-type(even) .chapter-copy,.chapter:nth-of-type(even) .chapter-layout > :not(.chapter-copy) { grid-column:auto; grid-row:auto; }
+  .chapter-copy { padding-bottom:0; }
+  .technical-art { position:relative; display:block; margin:18px 0 0 auto; width:min(270px,75%); opacity:.4; }
 }
 @media (max-width:680px) {
   .wrap { width:calc(100% - 36px); }
