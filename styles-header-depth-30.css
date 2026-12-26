@@ -307,3 +307,29 @@ main#top { scroll-margin-top:90px; }
     text-shadow:0 1px 1px rgba(12,18,24,.9);
   }
 }
+
+
+/* Reading contrast and consistent section rhythm */
+.chapter-copy h1, .chapter-copy h2 { text-wrap:balance; }
+.hero h1 { max-width:560px; }
+.light .chapter-copy::before {
+  inset:-38px -34px;
+  background:radial-gradient(ellipse at center,rgba(233,228,220,.94) 0%,rgba(233,228,220,.78) 48%,rgba(233,228,220,.28) 72%,transparent 86%);
+}
+.light .chapter-copy > p, .chapter.light .card p { color:#343c42; }
+.light .chapter-copy > p { text-shadow:0 1px 3px rgba(249,244,235,.65); }
+.chapter.light .card, .chapter:not(.light) .card {
+  padding:clamp(18px,2vw,24px);
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+}
+.chapter.light .card {
+  background:linear-gradient(135deg,rgba(251,248,242,.85),rgba(240,235,226,.74));
+  border-color:rgba(160,146,126,.52);
+  box-shadow:0 2px 3px rgba(75,58,39,.08),0 8px 18px -8px rgba(75,58,39,.18),inset 0 1px 0 rgba(255,255,255,.8);
+}
+@media (max-width:680px) {
+  .light .chapter-copy::before { inset:-18px -12px; }
+  .chapter.light .card, .chapter:not(.light) .card { padding:18px; }
+}
