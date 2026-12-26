@@ -28,6 +28,13 @@
   nav.addEventListener('click', function (event) {
     if (event.target.closest('a')) { nav.classList.remove('is-open'); menuButton.setAttribute('aria-expanded', 'false'); }
   });
+  document.addEventListener('keydown', function (event) {
+    if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
+      nav.classList.remove('is-open');
+      menuButton.setAttribute('aria-expanded', 'false');
+      menuButton.focus();
+    }
+  });
   var form = document.getElementById('inquiry-form');
   var status = document.getElementById('form-status');
   form.addEventListener('submit', function (event) {
