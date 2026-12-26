@@ -351,3 +351,8 @@ main#top { scroll-margin-top:90px; }
 #main-content:focus { outline:none; }
 .light a:focus-visible { outline-color:#665136; }
 @media (max-width:680px) { #main-content { scroll-margin-top:74px; } }
+
+/* Give the opening headline room at the shared chapter size. */
+@media (min-width:1001px) {
+  .hero .chapter-layout { grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr); gap:clamp(42px,5vw,76px); }
+}
