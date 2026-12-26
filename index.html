@@ -10,9 +10,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles-header-depth-30.css?v=34">
+  <link rel="stylesheet" href="styles-header-depth-30.css?v=35">
 </head>
 <body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="#top" aria-label="ProblemFoundry home"><img src="favicon.svg?v=pf-linkedin-original-2" alt="" width="54" height="54"><span>ProblemFoundry</span></a>
@@ -25,7 +26,7 @@
       </nav>
     </div>
   </header>
-  <main id="top">
+  <main id="top"><div id="main-content" tabindex="-1"></div>
     <section class="chapter hero scene-bearing">
       <div class="wrap chapter-layout">
         <div class="chapter-copy">
@@ -112,7 +113,7 @@
         <form id="inquiry-form" class="panel contact-form">
           <label for="name">Your name</label><input id="name" name="name" autocomplete="name" required maxlength="120" placeholder="Name">
           <label for="email">Work email</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="180" placeholder="you@company.com">
-          <label for="company">Company or organization <span>optional</span></label><input id="company" name="company" maxlength="160" placeholder="Company or organization">
+          <label for="company">Company or organization <span>optional</span></label><input id="company" name="company" autocomplete="organization" maxlength="160" placeholder="Company or organization">
           <label for="challenge">What would you like to explore?</label><textarea id="challenge" name="challenge" required minlength="15" maxlength="2500" rows="4" placeholder="Describe the problem, technology or research and the outcome you are looking for."></textarea>
           <button class="button" type="submit">Create email draft</button>
           <p class="form-note" id="form-status" role="status">This opens a draft in your email app. Review it and press Send there. The site does not store your message.</p>
@@ -128,6 +129,6 @@
       <a class="back-top" href="#top">Back to top ↑</a>
     </div>
   </footer>
-  <script src="script-compact-26.js" defer></script>
+  <script src="script-compact-26.js?v=35" defer></script>
 </body>
 </html>
