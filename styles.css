@@ -34,9 +34,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible 
 .hero { min-height:calc(100svh - 80px); background:var(--dark-deep); }
 .light { color:var(--ink); background:var(--paper); color-scheme:light; }
 .chapter-layout { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; gap:clamp(42px,7vw,100px); }
-.chapter-copy { min-width:0; position:relative; padding-bottom:clamp(145px,19vw,210px); }
-.technical-art { position:absolute; right:0; bottom:0; width:min(360px,92%); height:auto; color:#cfb58b; opacity:.48; pointer-events:none; }
-.light .technical-art { color:#806746; opacity:.48; }
+.chapter-copy { min-width:0; position:relative; }
 .chapter:nth-of-type(even) .chapter-copy { grid-column:2; grid-row:1; }
 .chapter:nth-of-type(even) .chapter-layout > :not(.chapter-copy) { grid-column:1; grid-row:1; }
 .eyebrow,.panel-label,.card-label { color:var(--gold); font-size:14px; font-weight:600; letter-spacing:.045em; line-height:1.4; }
@@ -84,8 +82,7 @@ h1 em,.chapter-copy h2 em { font-style:normal; color:var(--gold); }
   .chapter-layout { grid-template-columns:1fr; gap:28px; max-width:760px; }
   h1,.chapter-copy h2 { font-size:clamp(44px,7vw,66px); }
   .chapter:nth-of-type(even) .chapter-copy,.chapter:nth-of-type(even) .chapter-layout > :not(.chapter-copy) { grid-column:auto; grid-row:auto; }
-  .chapter-copy { padding-bottom:0; }
-  .technical-art { position:relative; display:block; margin:18px 0 0 auto; width:min(270px,75%); opacity:.4; }
+
 }
 @media (max-width:680px) {
   .wrap { width:calc(100% - 36px); }
@@ -107,3 +104,55 @@ h1 em,.chapter-copy h2 em { font-style:normal; color:var(--gold); }
   .footer-inner { flex-wrap:wrap; padding:18px 0; }
 }
 @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+
+/* Full-section engraved studies */
+.scene-bearing { --engraving:url("art-assets/bearing.webp"); }
+.scene-transmission { --engraving:url("art-assets/transmission.webp"); }
+.scene-assembly { --engraving:url("art-assets/assembly.webp"); }
+.scene-linkage { --engraving:url("art-assets/linkage.webp"); }
+.scene-optics { --engraving:url("art-assets/optics.webp"); }
+.scene-compass { --engraving:url("art-assets/compass.webp"); }
+.chapter::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:-1;
+  pointer-events:none;
+  background-image:var(--engraving);
+  background-repeat:no-repeat;
+  background-size:cover;
+  background-position:left center;
+  mix-blend-mode:screen;
+  opacity:.40;
+}
+.chapter:nth-of-type(even)::before { transform:scaleX(-1); }
+.chapter.light::before {
+  filter:grayscale(1) invert(1) sepia(.42) brightness(1.08);
+  mix-blend-mode:multiply;
+  opacity:.58;
+}
+.chapter-layout { position:relative; }
+.chapter-copy { text-shadow:0 1px 12px rgba(20,26,32,.4); }
+.light .chapter-copy { text-shadow:0 1px 12px rgba(239,234,225,.8); }
+.chapter .panel,.chapter .card { background:rgba(45,54,62,.91); }
+.chapter.light .card { background:rgba(242,238,232,.94); }
+@media (max-width:1000px) {
+  .chapter::before {
+    background-size:auto 100%;
+    background-position:left center;
+    opacity:.28;
+  }
+  .chapter.light::before { opacity:.40; }
+  .chapter:nth-of-type(even)::before { transform:none; }
+  .chapter-copy { text-shadow:0 1px 10px rgba(20,26,32,.65); }
+  .light .chapter-copy { text-shadow:0 1px 10px rgba(239,234,225,.9); }
+}
+@media (max-width:680px) {
+  .chapter::before {
+    background-size:auto 620px;
+    background-position:18% top;
+    mask-image:linear-gradient(to bottom,#000 0%,#000 55%,transparent 100%);
+    opacity:.27;
+  }
+  .chapter.light::before { opacity:.38; }
+}
