@@ -156,3 +156,20 @@ h1 em,.chapter-copy h2 em { font-style:normal; color:var(--gold); }
   }
   .chapter.light::before { opacity:.38; }
 }
+
+/* Keep the engraved lines legible around the copy without a visible panel. */
+.chapter-copy { isolation:isolate; }
+.chapter-copy::before {
+  content:"";
+  position:absolute;
+  inset:-42px -38px;
+  z-index:-1;
+  pointer-events:none;
+  background:radial-gradient(ellipse at center,rgba(28,35,42,.53) 0%,rgba(28,35,42,.34) 53%,transparent 80%);
+}
+.light .chapter-copy::before {
+  background:radial-gradient(ellipse at center,rgba(233,228,220,.83) 0%,rgba(233,228,220,.62) 52%,transparent 80%);
+}
+@media (max-width:680px) {
+  .chapter-copy::before { inset:-20px -14px; }
+}
