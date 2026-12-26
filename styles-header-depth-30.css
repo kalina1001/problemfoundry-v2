@@ -422,3 +422,14 @@ main#top { scroll-margin-top:90px; }
     background:linear-gradient(180deg,rgba(233,228,220,.72),rgba(233,228,220,.54) 48%,rgba(233,228,220,.12) 82%);
   }
 }
+
+/* Gentle section settling on larger screens. */
+@media (min-width:1001px) and (hover:hover) and (prefers-reduced-motion:no-preference) {
+  html { scroll-snap-type:y proximity; }
+  .chapter { scroll-snap-align:start; }
+  html.is-section-scrolling { scroll-snap-type:none; scroll-behavior:auto; }
+}
+html.is-section-scrolling { scroll-behavior:auto; }
+@media (prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto; scroll-snap-type:none; }
+}
