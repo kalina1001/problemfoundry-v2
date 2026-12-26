@@ -174,42 +174,65 @@ h1 em,.chapter-copy h2 em { font-style:normal; color:var(--gold); }
   .chapter-copy::before { inset:-20px -14px; }
 }
 
-/* Softer transitions and translucent cards */
+/* Glass surfaces and engraved backgrounds */
+.site-header {
+  position:sticky;
+  top:0;
+  background:rgba(28,35,42,.78);
+  -webkit-backdrop-filter:blur(16px);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid rgba(207,181,139,.20);
+}
+.header-inner { min-height:90px; border-bottom:0; }
+.brand { font-size:22px; gap:13px; }
+.brand img {
+  width:54px;
+  height:54px;
+  padding:3px;
+  border:1px solid rgba(207,181,139,.72);
+  border-radius:12px;
+  background:#242b33;
+  box-shadow:inset 0 0 0 1px rgba(207,181,139,.13);
+}
+.hero { min-height:calc(100svh - 90px); }
+.chapter { scroll-margin-top:90px; }
 .chapter.light::before {
-  opacity:.34;
-  mask-image:linear-gradient(to right,#000 0%,#000 29%,rgba(0,0,0,.65) 49%,rgba(0,0,0,.25) 70%,transparent 100%);
+  opacity:.52;
+  mask-image:linear-gradient(to right,#000 0%,#000 34%,rgba(0,0,0,.92) 60%,rgba(0,0,0,.72) 82%,rgba(0,0,0,.52) 100%);
+}
+.light .chapter-copy::before {
+  background:radial-gradient(ellipse at center,rgba(233,228,220,.69) 0%,rgba(233,228,220,.45) 52%,transparent 80%);
 }
 .chapter.light .card {
-  background:linear-gradient(135deg,rgba(251,248,242,.85),rgba(240,235,226,.60));
-  border-color:rgba(160,146,126,.46);
+  background:linear-gradient(135deg,rgba(251,248,242,.73),rgba(240,235,226,.48));
+  border-color:rgba(160,146,126,.52);
   box-shadow:0 6px 20px rgba(72,59,42,.06),inset 0 1px 0 rgba(255,255,255,.55);
-  -webkit-backdrop-filter:blur(5px);
-  backdrop-filter:blur(5px);
+  -webkit-backdrop-filter:blur(3px);
+  backdrop-filter:blur(3px);
 }
-.chapter:not(.light) .card {
-  background:linear-gradient(135deg,rgba(54,65,74,.92),rgba(42,51,59,.86));
-  border-color:rgba(117,129,139,.55);
+.chapter:not(.light) .card,.chapter:not(.light) .panel {
+  background:linear-gradient(135deg,rgba(54,65,74,.81),rgba(42,51,59,.73));
+  border-color:rgba(117,129,139,.62);
+  -webkit-backdrop-filter:blur(3px);
+  backdrop-filter:blur(3px);
 }
 .card { padding:21px 24px; }
 .card h3 { margin-bottom:7px; }
 .card p { line-height:1.55; }
-.brand { font-size:22px; gap:13px; }
-.brand img { width:54px; height:54px; border-radius:11px; }
-.header-inner { min-height:90px; }
-.hero { min-height:calc(100svh - 90px); }
 @media (max-width:1000px) {
   .chapter.light::before {
-    opacity:.30;
-    mask-image:linear-gradient(to right,#000 0%,#000 35%,rgba(0,0,0,.5) 65%,transparent 100%);
+    opacity:.46;
+    mask-image:linear-gradient(to right,#000 0%,#000 35%,rgba(0,0,0,.8) 75%,rgba(0,0,0,.6) 100%);
   }
 }
 @media (max-width:680px) {
   .header-inner { min-height:74px; }
+  .chapter { scroll-margin-top:74px; }
   .brand { font-size:18px; gap:9px; }
-  .brand img { width:46px; height:46px; border-radius:9px; }
+  .brand img { width:46px; height:46px; border-radius:10px; }
   .card { padding:18px; }
   .chapter.light::before {
-    opacity:.23;
-    mask-image:linear-gradient(to bottom,#000 0%,rgba(0,0,0,.65) 45%,transparent 100%);
+    opacity:.43;
+    mask-image:linear-gradient(to bottom,#000 0%,rgba(0,0,0,.85) 55%,rgba(0,0,0,.5) 100%);
   }
 }
