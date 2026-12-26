@@ -333,3 +333,8 @@ main#top { scroll-margin-top:90px; }
   .light .chapter-copy::before { inset:-18px -12px; }
   .chapter.light .card, .chapter:not(.light) .card { padding:18px; }
 }
+
+/* Keep the opening headline together on desktop. */
+@media (min-width:1001px) {
+  .hero h1 { font-size:clamp(46px,4.65vw,64px); line-height:1.06; }
+}
