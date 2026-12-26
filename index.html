@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Newsreader:wght@500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles-header-depth-30.css?v=39">
+  <link rel="stylesheet" href="styles-header-depth-30.css?v=40">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to content</a>
@@ -111,10 +111,10 @@
           <a class="email-link" href="mailto:hello@problemfoundry.eu">hello@problemfoundry.eu</a>
         </div>
         <form id="inquiry-form" class="panel contact-form">
-          <label for="name">Your name</label><input id="name" name="name" autocomplete="name" required maxlength="120" placeholder="Name">
-          <label for="email">Work email</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="180" placeholder="you@company.com">
+          <label for="name">Your name</label><input id="name" name="name" autocomplete="name" required maxlength="120" placeholder="Name" aria-describedby="name-error"><p class="field-error" id="name-error" hidden></p>
+          <label for="email">Work email</label><input id="email" name="email" type="email" autocomplete="email" required maxlength="180" placeholder="you@company.com" aria-describedby="email-error"><p class="field-error" id="email-error" hidden></p>
           <label for="company">Company or organization <span>optional</span></label><input id="company" name="company" autocomplete="organization" maxlength="160" placeholder="Company or organization">
-          <label for="challenge">What would you like to explore?</label><textarea id="challenge" name="challenge" required minlength="15" maxlength="2500" rows="4" placeholder="Describe the problem, technology or research and the outcome you are looking for."></textarea>
+          <label for="challenge">What would you like to explore?</label><textarea id="challenge" name="challenge" required minlength="15" maxlength="2500" rows="4" placeholder="Describe the problem, technology or research and the outcome you are looking for." aria-describedby="challenge-error"></textarea><p class="field-error" id="challenge-error" hidden></p>
           <button class="button" type="submit">Create email draft</button>
           <p class="form-note" id="form-status" role="status">This opens a draft in your email app. Review it and press Send there. The site does not store your message.</p>
         </form>
@@ -129,6 +129,6 @@
       <a class="back-top" href="#top">Back to top ↑</a>
     </div>
   </footer>
-  <script src="script-compact-26.js?v=39" defer></script>
+  <script src="script-compact-26.js?v=40" defer></script>
 </body>
 </html>
