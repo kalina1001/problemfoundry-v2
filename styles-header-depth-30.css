@@ -434,3 +434,17 @@ html.is-section-scrolling { scroll-behavior:auto; }
 .contact-form .field-error { color:#ffd2c5; font-size:14px; line-height:1.4; margin:0 0 3px; }
 .contact-form [aria-invalid="true"] { border-color:#ef9c87; }
 .contact-form .field-error[hidden] { display:none; }
+
+
+/* More compact header, retaining the existing logo and type sizes. */
+.header-inner { min-height:78px; }
+body { padding-top:78px; }
+.hero { min-height:calc(100svh - 78px); }
+.chapter, main#top, #main-content { scroll-margin-top:78px; }
+.site-header.is-compact .header-inner { min-height:50px; }
+@media (max-width:680px) {
+  .header-inner { min-height:64px; }
+  body { padding-top:64px; }
+  .hero { min-height:calc(100svh - 64px); }
+  .chapter, main#top, #main-content { scroll-margin-top:64px; }
+}
