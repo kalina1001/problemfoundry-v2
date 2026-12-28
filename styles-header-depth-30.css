@@ -423,12 +423,8 @@ main#top { scroll-margin-top:90px; }
   }
 }
 
-/* Gentle section settling on larger screens. */
-@media (min-width:1001px) and (hover:hover) and (prefers-reduced-motion:no-preference) {
-  html { scroll-snap-type:y proximity; }
-  .chapter { scroll-snap-align:start; }
-  html.is-section-scrolling { scroll-snap-type:none; scroll-behavior:auto; }
-}
+/* Keep manual scrolling and the footer fully accessible. */
+html { scroll-snap-type:none; }
 html.is-section-scrolling { scroll-behavior:auto; }
 @media (prefers-reduced-motion:reduce) {
   html { scroll-behavior:auto; scroll-snap-type:none; }
